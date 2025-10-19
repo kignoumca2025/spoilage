@@ -1,0 +1,6 @@
+flask
+gunicorn
+requests
+numpy
+qiskit==2.2.1
+qiskit-aer==0.17.2

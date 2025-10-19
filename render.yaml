@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: anaj-quantum-worker
+    env: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --preload --bind 0.0.0.0:$PORT
+    envVars:
+      - key: THINGSPEAK_CHANNEL_ID
+        value: "YOUR_CHANNEL_ID"
+      - key: THINGSPEAK_READ_KEY
+        value: "YOUR_READ_KEY_OR_EMPTY"
+      - key: THINGSPEAK_WRITE_KEY
+        value: "YOUR_WRITE_KEY"
+      - key: UPDATE_INTERVAL_SECONDS
+        value: "60"
